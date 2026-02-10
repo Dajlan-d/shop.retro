@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RETRO VISION | Premium Digital Cameras</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-gold: #c5a059;
+            --deep-black: #0a0a0a;
+            --soft-white: #f5f5f5;
+            --glass: rgba(255, 255, 255, 0.05);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--deep-black);
+            color: var(--soft-white);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- BACKGROUND GRAIN EFFECT --- */
+        .bg-grain {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/stardust.png');
+            opacity: 0.1;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(15px);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            color: var(--primary-gold);
+            text-decoration: none;
+        }
+
+        nav ul { display: flex; list-style: none; }
+        nav ul li { margin-left: 30px; }
+        nav ul li a {
+            text-decoration: none;
+            color: var(--soft-white);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: var(--transition);
+        }
+        nav ul li a:hover { color: var(--primary-gold); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.6), var(--deep-black)),
+                        url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&q=80&w=1600') center/cover;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3.5rem, 12vw, 7rem);
+            line-height: 0.9;
+            margin-bottom: 20px;
+            animation: fadeInDown 1.5s ease;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            opacity: 0.7;
+            margin-bottom: 40px;
+            letter-spacing: 1px;
+        }
+
+        .btn-main {
+            padding: 18px 45px;
+            background: transparent;
+            border: 1px solid var(--primary-gold);
+            color: var(--primary-gold);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn-main:hover {
+            background: var(--primary-gold);
+            color: var(--deep-black);
+            box-shadow: 0 0 30px rgba(197, 160, 89, 0.3);
+        }
+
+        /* --- STATS --- */
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            padding: 80px 10%;
+            background: #080808;
+            border-bottom: 1px solid var(--glass);
+        }
+
+        .stat-item h2 { font-size: 2.5rem; color: var(--primary-gold); font-family: 'Playfair Display', serif; }
+        .stat-item p { font-size: 0.8rem; text-transform: uppercase; opacity: 0.5; letter-spacing: 2px; }
+
+        /* --- PRODUCTS --- */
+        .products { padding: 120px 8%; }
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 80px;
+            color: var(--primary-gold);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 50px;
+        }
+
+        .card {
+            background: var(--glass);
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.03);
+            transition: var(--transition);
+            perspective: 1000px;
+        }
+
+        .card:hover {
+            border-color: var(--primary-gold);
+            background: rgba(255,255,255,0.08);
+        }
+
+        .card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: 0.6s;
+            border-radius: 5px;
+        }
+
+        .card:hover img { filter: grayscale(0%); transform: scale(1.02); }
+
+        .card h3 { margin: 25px 0 10px; font-family: 'Playfair Display', serif; font-size: 1.5rem; }
+        .card .price { color: var(--primary-gold); font-weight: 600; font-size: 1.3rem; margin-bottom: 20px; display: block; }
+
+        /* --- CHECKOUT --- */
+        .checkout-section { padding: 120px 8%; background: #050505; }
+        .checkout-container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .order-summary, .payment-form {
+            background: var(--glass);
+            padding: 45px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.05);
+            backdrop-filter: blur(20px);
+        }
+
+        .input-group { margin-bottom: 25px; }
+        .input-group label { display: block; font-size: 0.7rem; text-transform: uppercase; color: var(--primary-gold); margin-bottom: 10px; letter-spacing: 1px; }
+        .input-group input {
+            width: 100%;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 15px;
+            color: white;
+            border-radius: 5px;
+            outline: none;
+            transition: 0.3s;
+        }
+        .input-group input:focus { border-color: var(--primary-gold); background: rgba(255,255,255,0.1); }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 80px 8% 40px;
+            text-align: center;
+            border-top: 1px solid var(--glass);
+        }
+
+        .social-links i {
+            font-size: 1.5rem;
+            margin: 0 15px;
+            cursor: pointer;
+            transition: 0.3s;
+            opacity: 0.5;
+        }
+        .social-links i:hover { color: var(--primary-gold); opacity: 1; }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 900px) {
+            .checkout-container { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 3.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-grain"></div>
+
+    <nav>
+        <a href="#" class="logo">RETRO VISION</a>
+        <ul>
+            <li><a href="#koleksioni">Koleksioni</a></li>
+            <li><a href="#checkout">Checkout</a></li>
+            <li><a href="#">Historia</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <h1>Kape Kohën.</h1>
+        <p>Eksploro botën përmes lenteve digjitale të viteve 2000. Teksturë autentike, ngjyra nostalgjike dhe dizajn i përjetshëm.</p>
+        <a href="#koleksioni" class="btn-main">Eksploro Katalogun</a>
+    </section>
+
+    <section class="stats">
+        <div class="stat-item"><h2>500+</h2><p>Shitje</p></div>
+        <div class="stat-item"><h2>24/7</h2><p>Mbështetje</p></div>
+        <div class="stat-item"><h2>100%</h2><p>Origjinale</p></div>
+    </section>
+
+    <section id="koleksioni" class="products">
+        <h2 class="section-title">Modelet Ekskluzive</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1526170315870-ef6d82f5832d?q=80&w=500" alt="Camera">
+                <h3>Fujifilm FinePix E550</h3>
+                <p>Estetika "Y2K" me sensorin legjendar SuperCCD.</p>
+                <span class="price">89.00€</span>
+                <a href="#checkout" class="btn-main" style="padding: 10px 20px; font-size: 0.7rem;">Blej Tani</a>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?q=80&w=500" alt="Camera">
+                <h3>Canon PowerShot A-Series</h3>
+                <p>Perfekte për portrete me dritë blic të mprehtë.</p>
+                <span class="price">115.00€</span>
+                <a href="#checkout" class="btn-main" style="padding: 10px 20px; font-size: 0.7rem;">Blej Tani</a>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1510127034890-ba27508e9f1c?q=80&w=500" alt="Camera">
+                <h3>Sony Cyber-shot T10</h3>
+                <p>Ultra e hollë, metalike, një xhevahir teknologjik.</p>
+                <span class="price">140.00€</span>
+                <a href="#checkout" class="btn-main" style="padding: 10px 20px; font-size: 0.7rem;">Blej Tani</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="checkout" class="checkout-section">
+        <h2 class="section-title">Checkout</h2>
+        <div class="checkout-container">
+            <div class="order-summary">
+                <h3>Përmbledhja</h3>
+                <div style="display:flex; justify-content:space-between; margin: 30px 0 10px;">
+                    <span>Produkti i zgjedhur</span>
+                    <span id="selected-item">Fujifilm FinePix</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-bottom: 30px;">
+                    <span>Transporti</span>
+                    <span style="color: #00ff00;">FALAS</span>
+                </div>
+                <hr style="opacity: 0.1; margin-bottom: 20px;">
+                <div style="display:flex; justify-content:space-between; align-items: center;">
+                    <span style="font-size: 1.2rem;">TOTALI</span>
+                    <span style="color: var(--primary-gold); font-size: 2rem; font-weight: bold;">89.00€</span>
+                </div>
+            </div>
+
+            <div class="payment-form">
+                <form id="purchase-form">
+                    <div class="input-group">
+                        <label>Emri i Plotë</label>
+                        <input type="text" placeholder="Filan Fisteku" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Email Adresa</label>
+                        <input type="email" placeholder="filan@gmail.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Numri i Kartës</label>
+                        <input type="text" placeholder="0000 0000 0000 0000" maxlength="19">
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="input-group">
+                            <label>Data</label>
+                            <input type="text" placeholder="MM/YY">
+                        </div>
+                        <div class="input-group">
+                            <label>CVV</label>
+                            <input type="password" placeholder="***">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-main" style="width: 100%;">Konfirmo Porosinë</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="logo" style="margin-bottom: 20px;">RETRO VISION</div>
+        <div class="social-links">
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-tiktok"></i>
+            <i class="fab fa-facebook"></i>
+        </div>
+        <p style="margin-top: 40px; opacity: 0.4; font-size: 0.7rem;">&copy; 2026 RETRO VISION ALBANIA. Të gjitha të drejtat e rezervuara.</p>
+    </footer>
+
+    <script>
+        // Efekti 3D ne Karta
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                let x = e.offsetX;
+                let y = e.offsetY;
+                let w = card.clientWidth;
+                let h = card.clientHeight;
+                let rx = (y - h / 2) / 10;
+                let ry = (x - w / 2) / -10;
+                card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) translateY(-10px)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `rotateX(0) rotateY(0) translateY(0)`;
+            });
+        });
+
+        // Mesazhi pas dorezimit te formes
+        document.getElementById('purchase-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Faleminderit! Porosia juaj u regjistrua me sukses. Do ju kontaktojmë së shpejti.');
+        });
+    </script>
+</body>
+</html>
